@@ -13,6 +13,7 @@ public class HomePage extends BasePage {
     private final Locator dragAndDropLink = page.locator("a[href='drag-and-drop.html']");
     private final Locator iFramesLink = page.locator("a[href='iframes.html']");
     private final Locator framesLink = page.locator("a[href='frames.html']");
+    private final Locator navigationLink = page.locator("a[href='navigation1.html']");
 
     public  HomePage(Page page) {
         super(page);
@@ -56,5 +57,11 @@ public class HomePage extends BasePage {
     public FramesPage openFramesPage(){
         framesLink.click();
         return new FramesPage(page);
+    }
+
+    @Step("Open Navigation page")
+    public NavigationPage openNavigationPage(){
+        navigationLink.click();
+        return new NavigationPage(page);
     }
 }
