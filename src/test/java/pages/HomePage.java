@@ -14,6 +14,7 @@ public class HomePage extends BasePage {
     private final Locator iFramesLink = page.locator("a[href='iframes.html']");
     private final Locator framesLink = page.locator("a[href='frames.html']");
     private final Locator navigationLink = page.locator("a[href='navigation1.html']");
+    private final Locator dropdownMenuLink = page.locator("a[href='dropdown-menu.html']");
 
     public  HomePage(Page page) {
         super(page);
@@ -63,5 +64,11 @@ public class HomePage extends BasePage {
     public NavigationPage openNavigationPage(){
         navigationLink.click();
         return new NavigationPage(page);
+    }
+
+    @Step("Open Dropdown page")
+    public DropdownPage openDropdownPage(){
+        dropdownMenuLink.click();
+        return new DropdownPage(page);
     }
 }
