@@ -16,6 +16,7 @@ public class HomePage extends BasePage {
     private final Locator navigationLink = page.locator("a[href='navigation1.html']");
     private final Locator dropdownMenuLink = page.locator("a[href='dropdown-menu.html']");
     private final Locator dialogBoxesLink = page.locator("a[href='dialog-boxes.html']");
+    private final Locator webFormLink = page.locator("a[href='web-form.html']");
 
     public  HomePage(Page page) {
         super(page);
@@ -77,5 +78,11 @@ public class HomePage extends BasePage {
     public DialogBoxesPage openDialogBoxesPage(){
         dialogBoxesLink.click();
         return new DialogBoxesPage(page);
+    }
+
+    @Step("Open Web form page")
+    public WebFormPage openWebFormPage(){
+        webFormLink.click();
+        return new WebFormPage(page);
     }
 }
