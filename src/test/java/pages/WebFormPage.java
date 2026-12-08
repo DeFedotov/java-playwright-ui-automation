@@ -8,10 +8,12 @@ import org.junit.jupiter.api.Test;
 public class WebFormPage extends BasePage {
 
     private final Locator textInput;
+    private final Locator passwordInput;
 
     public WebFormPage(Page page){
         super(page);
         this.textInput = page.locator("#my-text-id");
+        this.passwordInput = page.locator("input[name='my-password']");
     }
 
     @Step("Fill text into text input: {text}")
@@ -22,5 +24,15 @@ public class WebFormPage extends BasePage {
 
     public Locator textInput() {
         return textInput;
+    }
+
+    @Step("Enter password: {password}")
+    public WebFormPage enterPassword(String password) {
+        passwordInput.fill(password);
+        return this;
+    }
+
+    public Locator passwordInput() {
+        return passwordInput;
     }
 }

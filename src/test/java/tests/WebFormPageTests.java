@@ -26,4 +26,12 @@ public class WebFormPageTests extends BaseTest {
         webFormPage.fillText(expectedText);
         assertThat(webFormPage.textInput()).hasValue(expectedText);
     }
+
+    @Test
+    @DisplayName("Password field test")
+    void passwordInputTest(){
+        String expectedPassword = "TestPass123@";
+        webFormPage.enterPassword(expectedPassword);
+        assertThat(webFormPage.passwordInput()).hasValue(expectedPassword);
+    }
 }
