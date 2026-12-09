@@ -34,4 +34,16 @@ public class WebFormPageTests extends BaseTest {
         webFormPage.enterPassword(expectedPassword);
         assertThat(webFormPage.passwordInput()).hasValue(expectedPassword);
     }
+
+    @Test
+    @DisplayName("Textarea input field test")
+    void verifyTextAreInputFieldTest() {
+        String expectedText = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n" +
+                "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\n" +
+                "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.\n" +
+                "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\n";
+
+        webFormPage.enterTextArea(expectedText);
+        assertThat(webFormPage.textArea()).hasValue(expectedText);
+    }
 }
