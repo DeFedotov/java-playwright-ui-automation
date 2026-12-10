@@ -10,12 +10,14 @@ public class WebFormPage extends BasePage {
     private final Locator textInput;
     private final Locator passwordInput;
     private final Locator textArea;
+    private final Locator disabledInput;
 
     public WebFormPage(Page page){
         super(page);
         this.textInput = page.locator("#my-text-id");
         this.passwordInput = page.locator("input[name='my-password']");
         this.textArea = page.locator("textarea[name='my-textarea']");
+        this.disabledInput = page.locator("input[name='my-disabled']");
     }
 
     @Step("Fill text into text input: {text}")
@@ -46,5 +48,9 @@ public class WebFormPage extends BasePage {
 
     public Locator textArea() {
         return textArea;
+    }
+
+    public Locator disabledInput() {
+        return disabledInput;
     }
 }

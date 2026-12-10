@@ -46,4 +46,11 @@ public class WebFormPageTests extends BaseTest {
         webFormPage.enterTextArea(expectedText);
         assertThat(webFormPage.textArea()).hasValue(expectedText);
     }
+
+    @Test
+    @DisplayName("Disabled input field test")
+    void verifyDisabledInputFieldTest() {
+        assertThat(webFormPage.disabledInput()).isDisabled();
+        assertThat(webFormPage.disabledInput()).hasAttribute("placeholder", "Disabled input");
+    }
 }
