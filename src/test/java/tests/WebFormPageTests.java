@@ -31,7 +31,7 @@ public class WebFormPageTests extends BaseTest {
     @DisplayName("Password field test")
     void passwordInputTest(){
         String expectedPassword = "TestPass123@";
-        webFormPage.enterPassword(expectedPassword);
+        webFormPage.fillPassword(expectedPassword);
         assertThat(webFormPage.passwordInput()).hasValue(expectedPassword);
     }
 
@@ -43,7 +43,7 @@ public class WebFormPageTests extends BaseTest {
                 "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.\n" +
                 "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\n";
 
-        webFormPage.enterTextArea(expectedText);
+        webFormPage.fillTextArea(expectedText);
         assertThat(webFormPage.textArea()).hasValue(expectedText);
     }
 
@@ -52,5 +52,13 @@ public class WebFormPageTests extends BaseTest {
     void verifyDisabledInputFieldTest() {
         assertThat(webFormPage.disabledInput()).isDisabled();
         assertThat(webFormPage.disabledInput()).hasAttribute("placeholder", "Disabled input");
+    }
+
+    @Test
+    @DisplayName("Readonly input field test")
+    void verifyReadOnlyFieldTest() {
+        assertThat(webFormPage.readOnlyInput()).isVisible();
+        assertThat(webFormPage.readOnlyInput()).hasAttribute("readonly", "");
+        assertThat(webFormPage.readOnlyInput()).hasValue("Readonly input");
     }
 }

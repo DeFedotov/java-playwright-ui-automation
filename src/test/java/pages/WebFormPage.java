@@ -3,7 +3,6 @@ package pages;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import io.qameta.allure.Step;
-import org.junit.jupiter.api.Test;
 
 public class WebFormPage extends BasePage {
 
@@ -11,6 +10,7 @@ public class WebFormPage extends BasePage {
     private final Locator passwordInput;
     private final Locator textArea;
     private final Locator disabledInput;
+    private final Locator readOnlyInput;
 
     public WebFormPage(Page page){
         super(page);
@@ -18,6 +18,7 @@ public class WebFormPage extends BasePage {
         this.passwordInput = page.locator("input[name='my-password']");
         this.textArea = page.locator("textarea[name='my-textarea']");
         this.disabledInput = page.locator("input[name='my-disabled']");
+        this.readOnlyInput = page.locator("input[name='my-readonly']");
     }
 
     @Step("Fill text into text input: {text}")
@@ -31,7 +32,7 @@ public class WebFormPage extends BasePage {
     }
 
     @Step("Enter password: {password}")
-    public WebFormPage enterPassword(String password) {
+    public WebFormPage fillPassword(String password) {
         passwordInput.fill(password);
         return this;
     }
@@ -41,7 +42,7 @@ public class WebFormPage extends BasePage {
     }
 
     @Step("Enter text into textarea")
-    public WebFormPage enterTextArea(String text) {
+    public WebFormPage fillTextArea(String text) {
         textArea.fill(text);
         return this;
     }
@@ -52,5 +53,9 @@ public class WebFormPage extends BasePage {
 
     public Locator disabledInput() {
         return disabledInput;
+    }
+
+    public Locator readOnlyInput() {
+        return readOnlyInput;
     }
 }
