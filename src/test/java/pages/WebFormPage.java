@@ -2,6 +2,7 @@ package pages;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.SelectOption;
 import io.qameta.allure.Step;
 
 public class WebFormPage extends BasePage {
@@ -11,6 +12,9 @@ public class WebFormPage extends BasePage {
     private final Locator textArea;
     private final Locator disabledInput;
     private final Locator readOnlyInput;
+    private final Locator dropDownSelect;
+    private final Locator selectedOption;
+
 
     public WebFormPage(Page page){
         super(page);
@@ -19,6 +23,9 @@ public class WebFormPage extends BasePage {
         this.textArea = page.locator("textarea[name='my-textarea']");
         this.disabledInput = page.locator("input[name='my-disabled']");
         this.readOnlyInput = page.locator("input[name='my-readonly']");
+        this.dropDownSelect = page.locator("select[name='my-select']");
+        this.selectedOption = dropDownSelect.locator("option:checked");
+
     }
 
     @Step("Fill text into text input: {text}")
@@ -57,5 +64,19 @@ public class WebFormPage extends BasePage {
 
     public Locator readOnlyInput() {
         return readOnlyInput;
+    }
+
+    @Step("Select dropdown option: {label}")
+    public WebFormPage selectOptionByLabel(String label) {
+        dropDownSelect.selectOption(new SelectOption().setLabel(label));
+        return this;
+    }
+
+    public Locator dropDown() {
+        return dropDownSelect;
+    }
+
+    public Locator selectedDropDownOption() {
+        return selectedOption;
     }
 }

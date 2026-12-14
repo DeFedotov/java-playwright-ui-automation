@@ -61,4 +61,14 @@ public class WebFormPageTests extends BaseTest {
         assertThat(webFormPage.readOnlyInput()).hasAttribute("readonly", "");
         assertThat(webFormPage.readOnlyInput()).hasValue("Readonly input");
     }
+
+    @Test
+    void verifyDropDownSelectFieldTest() {
+        assertThat(webFormPage.selectedDropDownOption()).hasText("Open this select menu");
+
+        webFormPage.selectOptionByLabel("Three");
+
+        assertThat(webFormPage.selectedDropDownOption()).hasText("Three");
+        assertThat(webFormPage.dropDown()).hasValue("3");
+    }
 }
