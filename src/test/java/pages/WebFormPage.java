@@ -14,7 +14,8 @@ public class WebFormPage extends BasePage {
     private final Locator readOnlyInput;
     private final Locator dropDownSelect;
     private final Locator selectedOption;
-
+    private final Locator dataListInput;
+    private final Locator dataListOptions;
 
     public WebFormPage(Page page){
         super(page);
@@ -25,7 +26,8 @@ public class WebFormPage extends BasePage {
         this.readOnlyInput = page.locator("input[name='my-readonly']");
         this.dropDownSelect = page.locator("select[name='my-select']");
         this.selectedOption = dropDownSelect.locator("option:checked");
-
+        this.dataListInput = page.locator("input[name='my-datalist']");
+        this.dataListOptions = page.locator("datalist option");
     }
 
     @Step("Fill text into text input: {text}")
@@ -78,5 +80,19 @@ public class WebFormPage extends BasePage {
 
     public Locator selectedDropDownOption() {
         return selectedOption;
+    }
+
+    @Step("Enter value into datalist input: {value}")
+    public WebFormPage fillDataList(String value) {
+        dataListInput.fill(value);
+        return this;
+    }
+
+    public Locator dataListOption(int index) {
+        return dataListOptions.nth(index);
+    }
+
+    public Locator dataListInput() {
+        return dataListInput;
     }
 }
