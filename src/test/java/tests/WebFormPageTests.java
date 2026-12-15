@@ -71,4 +71,14 @@ public class WebFormPageTests extends BaseTest {
         assertThat(webFormPage.selectedDropDownOption()).hasText("Three");
         assertThat(webFormPage.dropDown()).hasValue("3");
     }
+
+    @Test
+    @DisplayName("Dropdown (datalist) test: select option after entering value")
+    void verifyDropDownDataListFieldTest() {
+        assertThat(webFormPage.dataListOption(1)).hasAttribute("value", "New York");
+
+        webFormPage.fillDataList("New York");
+
+        assertThat(webFormPage.dataListInput()).hasValue("New York");
+    }
 }
