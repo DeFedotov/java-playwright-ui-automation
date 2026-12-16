@@ -5,6 +5,8 @@ import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.SelectOption;
 import io.qameta.allure.Step;
 
+import java.nio.file.Path;
+
 public class WebFormPage extends BasePage {
 
     private final Locator textInput;
@@ -16,6 +18,9 @@ public class WebFormPage extends BasePage {
     private final Locator selectedOption;
     private final Locator dataListInput;
     private final Locator dataListOptions;
+    private final Locator fileInput;
+    private final Locator submitButton;
+    private final Locator receivedMessage;
 
     public WebFormPage(Page page){
         super(page);
@@ -28,6 +33,9 @@ public class WebFormPage extends BasePage {
         this.selectedOption = dropDownSelect.locator("option:checked");
         this.dataListInput = page.locator("input[name='my-datalist']");
         this.dataListOptions = page.locator("datalist option");
+        this.fileInput = page.locator("input[type='file']");
+        this.submitButton = page.locator("button[type='submit']");
+        this.receivedMessage = page.getByText("Received!");
     }
 
     @Step("Fill text into text input: {text}")
@@ -94,5 +102,21 @@ public class WebFormPage extends BasePage {
 
     public Locator dataListInput() {
         return dataListInput;
+    }
+
+    @Step("Upload file: {file}")
+    public WebFormPage uploadFile(Path file) {
+        fileInput.setInputFiles(file);
+        return this;
+    }
+
+    @Step("Submit the form")
+    public WebFormPage submit() {
+        submitButton.click();
+        return this;
+    }
+
+    public Locator receivedMessage() {
+        return receivedMessage;
     }
 }

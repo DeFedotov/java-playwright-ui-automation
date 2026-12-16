@@ -6,6 +6,10 @@ import org.junit.jupiter.api.Test;
 import pages.HomePage;
 import pages.WebFormPage;
 
+import java.net.URISyntaxException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 public class WebFormPageTests extends BaseTest {
@@ -80,5 +84,16 @@ public class WebFormPageTests extends BaseTest {
         webFormPage.fillDataList("New York");
 
         assertThat(webFormPage.dataListInput()).hasValue("New York");
+    }
+
+    @Test
+    @DisplayName("Upload file test")
+    void verifyUploadFileTest() throws URISyntaxException {
+        Path file = Paths.get(getClass().getClassLoader().getResource("files/Upload test.txt").toURI());
+
+        webFormPage.uploadFile(file)
+                .submit();
+
+        assertThat(webFormPage.receivedMessage()).isVisible();
     }
 }
