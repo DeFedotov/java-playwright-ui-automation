@@ -96,4 +96,11 @@ public class WebFormPageTests extends BaseTest {
 
         assertThat(webFormPage.receivedMessage()).isVisible();
     }
+
+    @Test
+    @DisplayName("Checkboxes test")
+    void verifyCheckboxesTest() {
+        assertThat(webFormPage.checkedCheckbox()).isChecked();
+        assertThat(webFormPage.uncheckedCheckbox()).not().isChecked();
+    }
 }
