@@ -21,6 +21,8 @@ public class WebFormPage extends BasePage {
     private final Locator fileInput;
     private final Locator submitButton;
     private final Locator receivedMessage;
+    private final Locator checkedCheckbox;
+    private final Locator uncheckedCheckbox;
 
     public WebFormPage(Page page){
         super(page);
@@ -36,6 +38,8 @@ public class WebFormPage extends BasePage {
         this.fileInput = page.locator("input[type='file']");
         this.submitButton = page.locator("button[type='submit']");
         this.receivedMessage = page.getByText("Received!");
+        this.checkedCheckbox = page.locator("#my-check-1");
+        this.uncheckedCheckbox = page.locator("#my-check-2");
     }
 
     @Step("Fill text into text input: {text}")
@@ -118,5 +122,13 @@ public class WebFormPage extends BasePage {
 
     public Locator receivedMessage() {
         return receivedMessage;
+    }
+
+    public Locator checkedCheckbox() {
+        return checkedCheckbox;
+    }
+
+    public Locator uncheckedCheckbox() {
+        return uncheckedCheckbox;
     }
 }
