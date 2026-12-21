@@ -103,4 +103,11 @@ public class WebFormPageTests extends BaseTest {
         assertThat(webFormPage.checkedCheckbox()).isChecked();
         assertThat(webFormPage.uncheckedCheckbox()).not().isChecked();
     }
+
+    @Test
+    @DisplayName("Radio buttons tests")
+    void verifyRadioButtonsTest() {
+        assertThat(webFormPage.checkedRadioButton()).isChecked();
+        assertThat(webFormPage.uncheckedRadioButton()).not().isChecked();
+    }
 }
