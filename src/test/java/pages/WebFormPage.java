@@ -23,6 +23,8 @@ public class WebFormPage extends BasePage {
     private final Locator receivedMessage;
     private final Locator checkedCheckbox;
     private final Locator uncheckedCheckbox;
+    private final Locator checkedRadioButton;
+    private final Locator uncheckedRadioButton;
 
     public WebFormPage(Page page){
         super(page);
@@ -40,6 +42,8 @@ public class WebFormPage extends BasePage {
         this.receivedMessage = page.getByText("Received!");
         this.checkedCheckbox = page.locator("#my-check-1");
         this.uncheckedCheckbox = page.locator("#my-check-2");
+        this.checkedRadioButton = page.locator("#my-radio-1");
+        this.uncheckedRadioButton = page.locator("#my-radio-2");
     }
 
     @Step("Fill text into text input: {text}")
@@ -130,5 +134,13 @@ public class WebFormPage extends BasePage {
 
     public Locator uncheckedCheckbox() {
         return uncheckedCheckbox;
+    }
+
+    public Locator checkedRadioButton() {
+        return checkedRadioButton;
+    }
+
+    public Locator uncheckedRadioButton() {
+        return uncheckedRadioButton;
     }
 }
