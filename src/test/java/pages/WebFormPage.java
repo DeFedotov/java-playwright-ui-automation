@@ -25,6 +25,7 @@ public class WebFormPage extends BasePage {
     private final Locator uncheckedCheckbox;
     private final Locator checkedRadioButton;
     private final Locator uncheckedRadioButton;
+    private final Locator colorPicker;
 
     public WebFormPage(Page page){
         super(page);
@@ -44,6 +45,7 @@ public class WebFormPage extends BasePage {
         this.uncheckedCheckbox = page.locator("#my-check-2");
         this.checkedRadioButton = page.locator("#my-radio-1");
         this.uncheckedRadioButton = page.locator("#my-radio-2");
+        this.colorPicker = page.locator("input[name='my-colors']");
     }
 
     @Step("Fill text into text input: {text}")
@@ -142,5 +144,15 @@ public class WebFormPage extends BasePage {
 
     public Locator uncheckedRadioButton() {
         return uncheckedRadioButton;
+    }
+
+    @Step("Pick color: {hexColor}")
+    public WebFormPage pickColor(String hexColor) {
+        colorPicker.fill(hexColor);
+        return this;
+    }
+
+    public Locator colorPicker() {
+        return colorPicker;
     }
 }
