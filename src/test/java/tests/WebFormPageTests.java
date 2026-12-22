@@ -110,4 +110,13 @@ public class WebFormPageTests extends BaseTest {
         assertThat(webFormPage.checkedRadioButton()).isChecked();
         assertThat(webFormPage.uncheckedRadioButton()).not().isChecked();
     }
+
+    @Test
+    @DisplayName("Color picker test")
+    void verifyColorPickerTest() {
+        assertThat(webFormPage.colorPicker()).hasValue("#563d7c");
+
+        webFormPage.pickColor("#ff0000");
+        assertThat(webFormPage.colorPicker()).hasValue("#ff0000");
+    }
 }
