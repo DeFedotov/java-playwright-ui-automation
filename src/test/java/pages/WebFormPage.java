@@ -26,6 +26,7 @@ public class WebFormPage extends BasePage {
     private final Locator checkedRadioButton;
     private final Locator uncheckedRadioButton;
     private final Locator colorPicker;
+    private final Locator datePicker;
 
     public WebFormPage(Page page){
         super(page);
@@ -46,6 +47,7 @@ public class WebFormPage extends BasePage {
         this.checkedRadioButton = page.locator("#my-radio-1");
         this.uncheckedRadioButton = page.locator("#my-radio-2");
         this.colorPicker = page.locator("input[name='my-colors']");
+        this.datePicker = page.locator("input[name='my-date']");
     }
 
     @Step("Fill text into text input: {text}")
@@ -154,5 +156,15 @@ public class WebFormPage extends BasePage {
 
     public Locator colorPicker() {
         return colorPicker;
+    }
+
+    @Step("Pick date: {date}")
+    public WebFormPage pickDate(String date) {
+        datePicker.fill(date);
+        return this;
+    }
+
+    public Locator datePicker() {
+        return datePicker;
     }
 }
