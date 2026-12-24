@@ -9,6 +9,8 @@ import pages.WebFormPage;
 import java.net.URISyntaxException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
@@ -118,5 +120,15 @@ public class WebFormPageTests extends BaseTest {
 
         webFormPage.pickColor("#ff0000");
         assertThat(webFormPage.colorPicker()).hasValue("#ff0000");
+    }
+
+    @Test
+    @DisplayName("Date picker test")
+    void verifyDatePickerTest() {
+        String expectedDate = LocalDate.now().format(DateTimeFormatter.ofPattern("MM/dd/yyyy"));
+
+        webFormPage.pickDate(expectedDate);
+
+        assertThat(webFormPage.datePicker()).hasValue(expectedDate);
     }
 }
